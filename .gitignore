@@ -1,0 +1,63 @@
+# ============================================================
+# RayTracing 工程 .gitignore
+# ------------------------------------------------------------
+# 入仓的是「源码 + 资源」:CMakeLists.txt / *.cmake / *.cmake.in /
+# sdk 头与源 / ui 头与源 / res/*.obj(3D 模型)。
+# 构建与安装产物一律排除——它们可由 CMake 从源码重新生成。
+#
+# ⚠ 三条禁止追加的规则(会静默丢源码,勿删勿加):
+#   1) 不要写 *.obj —— res/bunny.obj(201 KB)、res/cornell_box.obj(64 KB)
+#      是 Wavefront 3D 模型文件,不是编译器目标文件。编译器产出的 .obj
+#      全在 build/ 下,已被整目录忽略,无需 *.obj。
+#   2) 不要写 *.txt —— CMakeLists.txt 是源码,必须入库。
+#   3) 不要写 *.in  —— sdk/VulkanRender/cmake/RayTracingSDKConfig.cmake.in
+#      是源码模板,必须入库。
+# 同理,任何「按扩展名一刀切」的新规则,都要先确认它不会命中上面这些真实源码。
+# ============================================================
+
+# ---------- 构建 / 安装产物 ----------
+# build/ : CMake 构建树,约 1.8 GB(中间文件 + 生成工程 + 二进制)
+build/
+# _install/ : install 产物树,约 208 MB(exe / dll / Qt 运行库)
+_install/
+
+# ---------- CMake 生成物 ----------
+# 生成于 build/ 内(已被上面整目录忽略),此处为在源码树旁就地配置时的防御性冗余
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+install_manifest.txt
+
+# ---------- Visual Studio ----------
+# sln/vcxproj 均由 CMake 生成到 build/ 里,树中没有手写版本,按扩展名忽略是安全的
+.vs/
+*.slnx
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
+
+# ---------- 编译中间 / 产物 ----------
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.tlog
+*.log
+*.lastbuildstate
+
+# ---------- 二进制产物 ----------
+# 源码树中一个都没有(都在 build/ / _install/ 下),纯防御性冗余
+*.dll
+*.exe
+*.lib
+*.pdb
+
+# ---------- 编辑器 / 系统垃圾 ----------
+.DS_Store
+Thumbs.db
+*.swp
+*~

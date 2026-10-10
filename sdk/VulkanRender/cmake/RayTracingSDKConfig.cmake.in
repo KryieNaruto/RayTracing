@@ -1,0 +1,18 @@
+@PACKAGE_INIT@
+
+# ============================================================================
+# RayTracingSDK —— 由 RayTracing 工程的 sdk/ 层 install 出来的包配置
+#
+# 外部 exe 工程的用法:
+#     find_package(RayTracingSDK REQUIRED)
+#     target_link_libraries(myapp PRIVATE RayTracing::VulkanRender)
+#
+# 链接上之后自动获得:
+#   - 头文件包含目录(_install/include) —— 可 #include <VulkanApplication.h>
+#   - 导入库(_install/lib/VulkanRender.lib)
+#   - 运行时需要 _install/bin/VulkanRender.dll 在 PATH 或 exe 同目录
+# ============================================================================
+
+include("${CMAKE_CURRENT_LIST_DIR}/RayTracingSDKTargets.cmake")
+
+check_required_components(RayTracingSDK)
